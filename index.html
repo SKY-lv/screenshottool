@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScreenshotTool - 网页截图工具</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;}
+.app{max-width:800px;margin:0 auto;padding:20px;}
+.header{text-align:center;margin-bottom:20px;}
+.header h1{font-size:1.5em;} .header h1 span{color:#f43f5e;}
+.input-area{background:#1e293b;border-radius:12px;padding:20px;margin-bottom:20px;}
+.input-area input{width:100%;background:#0f172a;border:1px solid #334155;border-radius:8px;color:#e2e8f0;padding:14px;font-size:14px;}
+.input-area input:focus{outline:none;border-color:#f43f5e;}
+.btn{padding:14px 28px;background:#f43f5e;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:16px;font-weight:500;}
+.btn:hover{background:#e11d48;}
+.options{display:flex;gap:12px;margin-top:12px;}
+.option{display:flex;align-items:center;gap:8px;}
+.option label{font-size:14px;color:#94a3b8;}
+.result{background:#1e293b;border-radius:12px;padding:20px;text-align:center;}
+.result img{max-width:100%;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,0.3);}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header"><h1>Screenshot<span>Tool</span></h1></div>
+  
+  <div class="input-area">
+    <input type="text" id="url" placeholder="输入网页URL..." value="https://example.com">
+    <div class="options">
+      <div class="option"><label><input type="checkbox" id="full" checked> 完整页面</label></div>
+    </div>
+    <button class="btn" onclick="capture()">截图</button>
+  </div>
+  
+  <div class="result" id="result">
+    <p style="color:#64748b">输入URL点击截图</p>
+  </div>
+</div>
+
+<script>
+async function capture() {
+  const url = document.getElementById('url').value;
+  if (!url) return;
+  
+  document.getElementById('result').innerHTML = '<p style="color:#64748b">截图功能需要浏览器扩展支持</p><p style="color:#94a3b8;font-size:12px;margin-top:8px">请使用浏览器的"网页另存为"功能</p>';
+}
+</script>
+</body>
+</html>
